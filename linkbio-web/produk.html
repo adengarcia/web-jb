@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Denn Store - Produk</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<!-- MODAL CHECKOUT -->
+<div id="checkoutModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeCheckout()">&times;</span>
+
+    <h2>Checkout Produk</h2>
+
+    <p><strong>Produk:</strong> <span id="checkoutProduk"></span></p>
+    <p><strong>Harga:</strong> Rp <span id="checkoutHarga"></span></p>
+
+    <input type="text" id="nama" placeholder="Nama Kamu">
+    <input type="text" id="nomor" placeholder="Nomor WhatsApp">
+
+    <button onclick="kirimWA()" class="btn-checkout">
+      Checkout via WhatsApp
+    </button>
+  </div>
+</div>
+<script>
+  function goToDetail(nama, harga) {
+    localStorage.setItem("namaProduk", nama);
+    localStorage.setItem("hargaProduk", harga);
+    window.location.href = "detail.html";
+  }
+</script>
+
+
+<body>
+
+<div class="produk-container">
+
+    <h2>Daftar Produk</h2>
+
+    <!-- TAB -->
+    <div class="tab-menu">
+        <button onclick="showTab('terbaru')" class="active">Terbaru</button>
+        <button onclick="showTab('terpopuler')">Terpopuler</button>
+    </div>
+
+    <!-- KATEGORI -->
+    <div class="kategori">
+        <button onclick="filterKategori('all')" class="active">Semua</button>
+        <button onclick="filterKategori('ml')">Mobile Legends</button>
+        <button onclick="filterKategori('ff')">Free Fire</button>
+    </div>
+
+    <!-- PRODUK LIST -->
+    <div class="produk-list">
+
+        <div class="card ml terbaru">
+            <img src="assets/photo_6105069422134365681_y.jpg">
+            <h3>ML - 3398</h3>
+            <p class="harga">Rp 2.750.000</p>
+       <button onclick="goToDetail('ML - 3398', '2750000')" class="btn-beli">
+  Beli Sekarang
+</button>
+
+
+        </div>
+
+        <div class="card ff terbaru">
+            <img src="assets/photo_6105069422134365681_y.jpg">
+            <h3>FF - Sultan</h3>
+            <p class="harga">Rp 950.000</p>
+         <button onclick="goToDetail('ML - 3398', '2750000')" class="btn-beli">
+  Beli Sekarang
+</button>
+
+
+    
+        </div>
+
+    </div>
+
+</div>
+<div class="tab-menu">
+    <button onclick="showTab('terbaru')" class="active">Terbaru</button>
+    <button onclick="showTab('terpopuler')">Terpopuler</button>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>

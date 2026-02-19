@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Detail Produk - Denn Store</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: #0f1f1c;
+      color: white;
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+
+    .container-detail {
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .produk-img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .game {
+      color: #00ff88;
+      margin-bottom: 20px;
+    }
+
+    .card-detail {
+      background: #111;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 20px 0;
+      border: 1px solid #00ff88;
+    }
+
+    .btn-pesan {
+      width: 100%;
+      padding: 15px;
+      background: #00cc88;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    .btn-pesan:hover {
+      background: #00aa66;
+    }
+
+    .stars span {
+      font-size: 25px;
+      cursor: pointer;
+      color: gray;
+    }
+
+    .stars span.active {
+      color: gold;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      margin-top: 10px;
+    }
+
+    .btn-ulasan {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      background: #00cc88;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .review-item {
+      background: #1a1a1a;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    .langkah li {
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container-detail">
+
+  <!-- FOTO PRODUK -->
+  <img src="assets/photo_6105069422134365681_y.jpg" class="produk-img" alt="Foto Produk">
+
+  <h1 id="namaProduk"></h1>
+  <p class="game">MOBILE LEGENDS</p>
+
+  <!-- SPESIFIKASI -->
+  <div class="card-detail">
+    <h2>Spesifikasi Akun</h2>
+    <p><b>Status:</b> TERSEDIA</p>
+    <p><b>Garansi:</b> REFF FULL</p>
+    <p><b>Rank:</b> Mythic</p>
+    <p><b>Skin:</b> 120+</p>
+    <p><b>Hero:</b> 100+</p>
+  </div>
+
+  <!-- LANGKAH MEMBELI -->
+  <div class="card-detail">
+    <h2>Langkah Membeli Akun</h2>
+    <ul class="langkah">
+      <li>1️⃣ Klik tombol Pesan Sekarang</li>
+      <li>2️⃣ Chat admin via WhatsApp</li>
+      <li>3️⃣ Lakukan pembayaran</li>
+      <li>4️⃣ Akun dikirim oleh admin</li>
+      <li>5️⃣ Selesai & beri ulasan ⭐</li>
+    </ul>
+  </div>
+
+  <!-- ULASAN TOKO -->
+  <div class="card-detail">
+    <h2>Ulasan Toko</h2>
+
+    <div class="stars" id="starRating">
+      <span onclick="rate(1)">★</span>
+      <span onclick="rate(2)">★</span>
+      <span onclick="rate(3)">★</span>
+      <span onclick="rate(4)">★</span>
+      <span onclick="rate(5)">★</span>
+    </div>
+
+    <textarea id="ulasanText" placeholder="Tulis ulasan kamu..."></textarea>
+    <button class="btn-ulasan" onclick="kirimUlasan()">Kirim Ulasan</button>
+
+    <div id="daftarUlasan"></div>
+  </div>
+
+  <button onclick="pesanSekarang()" class="btn-pesan">
+    Pesan Sekarang
+  </button>
+
+</div>
+
+<script>
+  const nama = localStorage.getItem("namaProduk");
+  const harga = localStorage.getItem("hargaProduk");
+
+  document.getElementById("namaProduk").innerText =
+    nama + " - Rp " + Number(harga).toLocaleString("id-ID");
+
+  function pesanSekarang() {
+    const nomorWA = "6289525532115";
+    const pesan = `Halo admin, saya ingin membeli ${nama} dengan harga Rp ${Number(harga).toLocaleString("id-ID")}`;
+    window.open(`https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`, '_blank');
+  }
+
+  // ===== ULASAN =====
+  let rating = 0;
+
+  function rate(bintang) {
+    rating = bintang;
+    let stars = document.querySelectorAll("#starRating span");
+    stars.forEach((star, index) => {
+      star.classList.toggle("active", index < bintang);
+    });
+  }
+
+  function kirimUlasan() {
+    let text = document.getElementById("ulasanText").value;
+    if (rating === 0 || text === "") {
+      alert("Isi rating dan ulasan dulu!");
+      return;
+    }
+
+    let reviewDiv = document.createElement("div");
+    reviewDiv.classList.add("review-item");
+    reviewDiv.innerHTML = `
+      <p>${"⭐".repeat(rating)}</p>
+      <p>${text}</p>
+    `;
+
+    document.getElementById("daftarUlasan").appendChild(reviewDiv);
+
+    document.getElementById("ulasanText").value = "";
+    rating = 0;
+    document.querySelectorAll("#starRating span").forEach(star => star.classList.remove("active"));
+  }
+</script>
+
+</body>
+</html>
